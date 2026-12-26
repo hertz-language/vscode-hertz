@@ -1,0 +1,4 @@
+{
+  "function":{"prefix":"fn","body":["fn $1($2) -> $3 {","    $0","}"],"description":"Hertz function declaration (proposed syntax)"},
+  "main":{"prefix":"main","body":["fn main() -> void {","    $0","}"],"description":"Hertz main function (proposed syntax)"}
+}

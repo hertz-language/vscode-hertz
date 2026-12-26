@@ -1,0 +1,71 @@
+{
+  "name": "hertz-language",
+  "displayName": "Hertz Language Support",
+  "description": "Syntax highlighting and editor configuration for the experimental Hertz language.",
+  "version": "0.0.1",
+  "publisher": "hertz-language",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "hertz",
+    "language",
+    "syntax-highlighting"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:hertz"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "hertz",
+        "aliases": [
+          "Hertz",
+          "hertz"
+        ],
+        "extensions": [
+          ".hz"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "hertz",
+        "scopeName": "source.hertz",
+        "path": "./syntaxes/hertz.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "hertz",
+        "path": "./snippets/hertz.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src",
+    "test": "npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^8.26.0",
+    "@typescript-eslint/parser": "^8.26.0",
+    "eslint": "^9.22.0",
+    "typescript": "^5.8.2",
+    "@vscode/vsce": "^3.2.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hertz-language/vscode-hertz"
+  }
+}

@@ -1,17 +1,32 @@
 {
   "function": {
     "prefix": "def",
-    "body": ["def ${1:function_name}(${2}) -> ${3:None}:", "    ${0:pass}"],
-    "description": "Python-style Hertz function"
+    "body": ["def ${1:function_name}(${2}) -> ${3:int}:", "    ${0:pass}"],
+    "description": "Python-syntax Hertz function with an explicit return annotation"
   },
   "main": {
     "prefix": "main",
-    "body": ["def main() -> None:", "    ${0:pass}"],
-    "description": "Hertz executable entry point"
+    "body": ["def main() -> int:", "    ${0:return 0}"],
+    "description": "Hertz native executable entry point (zero parameters, int return)"
   },
   "typed variable": {
     "prefix": "ann",
     "body": ["${1:name}: ${2:int} = ${0:0}"],
-    "description": "Python-style annotated local"
+    "description": "Python-syntax annotated local variable"
+  },
+  "while loop": {
+    "prefix": "while",
+    "body": ["while ${1:condition}:", "    ${0:pass}"],
+    "description": "Python-syntax while loop"
+  },
+  "if else": {
+    "prefix": "ifelse",
+    "body": ["if ${1:condition}:", "    ${2:pass}", "else:", "    ${0:pass}"],
+    "description": "Python-syntax conditional"
+  },
+  "Hertz program": {
+    "prefix": "hzprogram",
+    "body": ["def main() -> int:", "    ${1:result}: int = ${2:0}", "    return ${0:result}"],
+    "description": "Minimal Hertz native executable"
   }
 }

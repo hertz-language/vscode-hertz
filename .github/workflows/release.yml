@@ -1,10 +1,13 @@
-name: Package and publish extension
+name: Package Hertz VS Code extension
+
 on:
   push:
     tags: ["v*.*.*"]
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   package:
     runs-on: ubuntu-latest
@@ -18,8 +21,14 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run compile
-      - run: pnpm exec vsce package --no-dependencies
+      - run: pnpm test
+      - run: pnpm run package
+      - name: Verify package metadata matches tag
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION="$(node -p "require('./package.json').version")"
+          test "$TAG" = "$VERSION"
       - uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
@@ -28,4 +37,8 @@ jobs:
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |
-          if [ -n "$VSCE_PAT" ]; then pnpm exec vsce publish --packagePath ./*.vsix; else echo "VSCE_PAT is not configured; VSIX is packaged but not published."; fi
+          if [ -n "$VSCE_PAT" ]; then
+            pnpm exec vsce publish --packagePath ./*.vsix
+          else
+            echo "VSCE_PAT is not configured; the VSIX is attached to the GitHub Release only."
+          fi

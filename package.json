@@ -1,76 +1,60 @@
 {
   "name": "hertz-language",
   "displayName": "Hertz Language Support",
-  "description": "Syntax highlighting and CLI-backed run/check support for the experimental Hertz language.",
-  "version": "0.0.1",
+  "description": "Python-syntax editor support and native compiler integration for the Hertz programming language.",
+  "version": "0.0.2",
   "publisher": "hertz-language",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": [
-    "Programming Languages"
-  ],
-  "keywords": [
-    "hertz",
-    "language",
-    "syntax-highlighting"
-  ],
+  "categories": ["Programming Languages"],
+  "keywords": ["hertz", "language", "compiler", "native", "python-syntax"],
   "main": "./out/extension.js",
-  "activationEvents": [
-    "onLanguage:hertz",
-    "onCommand:hertz.runFile",
-    "onCommand:hertz.checkFile",
-    "onCommand:hertz.showStatus"
-  ],
+  "activationEvents": ["onLanguage:hertz"],
   "contributes": {
-    "languages": [
-      {
-        "id": "hertz",
-        "aliases": [
-          "Hertz",
-          "hertz"
-        ],
-        "extensions": [
-          ".hz"
-        ],
-        "configuration": "./language-configuration.json"
-      }
-    ],
-    "grammars": [
-      {
-        "language": "hertz",
-        "scopeName": "source.hertz",
-        "path": "./syntaxes/hertz.tmLanguage.json"
-      }
-    ],
-    "snippets": [
-      {
-        "language": "hertz",
-        "path": "./snippets/hertz.json"
-      }
-    ],
+    "languages": [{
+      "id": "hertz",
+      "aliases": ["Hertz", "hertz"],
+      "extensions": [".hz"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "hertz",
+      "scopeName": "source.hertz",
+      "path": "./syntaxes/hertz.tmLanguage.json"
+    }],
+    "snippets": [{
+      "language": "hertz",
+      "path": "./snippets/hertz.json"
+    }],
     "commands": [
-      {
-        "command": "hertz.runFile",
-        "title": "Hertz: Run Current File"
-      },
-      {
-        "command": "hertz.checkFile",
-        "title": "Hertz: Check Current File"
-      },
-      {
-        "command": "hertz.showStatus",
-        "title": "Hertz: Show Status"
-      }
+      {"command":"hertz.showStatus","title":"Hertz: Show Compiler Status"},
+      {"command":"hertz.doctor","title":"Hertz: Check Toolchain"},
+      {"command":"hertz.parseFile","title":"Hertz: Parse Current File"},
+      {"command":"hertz.checkFile","title":"Hertz: Check Current File"},
+      {"command":"hertz.buildFile","title":"Hertz: Build Current File"},
+      {"command":"hertz.objectFile","title":"Hertz: Generate Native Object"},
+      {"command":"hertz.runFile","title":"Hertz: Run Current File"}
     ],
+    "menus": {
+      "editor/title": [{
+        "when": "resourceLangId == hertz",
+        "command": "hertz.runFile",
+        "group": "navigation@1"
+      }],
+      "editor/context": [
+        {"when":"resourceLangId == hertz","command":"hertz.checkFile","group":"hertz@1"},
+        {"when":"resourceLangId == hertz","command":"hertz.runFile","group":"hertz@2"}
+      ]
+    },
     "configuration": {
       "title": "Hertz",
       "properties": {
         "hertz.executable": {
           "type": "string",
           "default": "",
-          "description": "Path to the Hertz CLI executable. Defaults to target/release/hertz in the workspace root."
+          "description": "Absolute path to the Hertz compiler. If empty, the extension searches workspace target/release, target/debug, bin and PATH."
         }
       }
     }
@@ -79,7 +63,7 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "lint": "eslint src",
-    "test": "npm run compile",
+    "test": "pnpm run compile && pnpm run lint && node tests/package.test.cjs",
     "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
@@ -94,5 +78,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/hertz-language/vscode-hertz"
-  }
+  },
+  "bugs": {"url":"https://github.com/hertz-language/vscode-hertz/issues"},
+  "homepage": "https://github.com/hertz-language/vscode-hertz#readme"
 }

@@ -1,11 +1,9 @@
-.vscode/**
-.vscode-test/**
 src/**
 tests/**
-tsconfig.json
-eslint.config.mjs
-**/*.map
+.vscode-test/**
 node_modules/**
 pnpm-lock.yaml
 pnpm-workspace.yaml
+tsconfig.json
+eslint.config.mjs
 .github/**

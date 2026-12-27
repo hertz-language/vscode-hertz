@@ -1,28 +1,65 @@
 # Hertz Language Support for Visual Studio Code
 
-Editor support for Hertz source files (`.hz`) using Python 3.14 syntax.
+Hertz editor integration for canonical `.hz` source files using **100% Python syntax**. This extension does not introduce a separate Hertz syntax and does not require the VS Code Python extension.
 
 ## Features
 
-- `.hz` language association, comments, brackets and Python-style syntax highlighting.
-- Python syntax snippets for functions and annotated locals.
-- **Hertz: Check Current File** and **Hertz: Run Current File** commands.
-- Compiler output in the Hertz Output channel.
+- Hertz language association for `.hz` files.
+- Python-style syntax highlighting, comments, indentation and snippets.
+- Compiler discovery from an explicit setting, workspace build directories or `PATH`.
+- Commands for compiler status, toolchain doctor, parse, check, object generation, build and run.
+- Native compiler output and exit status in the Hertz Output channel.
+- Status bar indicator for compiler availability.
 
-## CLI integration
+## Requirements
 
-Build the compiler from `hertz-language/hertz` with `cargo build --release`, then open the core repository root in VS Code. The extension looks for `target/release/hertz` by default. Configure `hertz.executable` to override the executable path.
+Hertz v0.0.3 native compiler prototype or a compatible later version. Native linking prerequisites are platform-dependent; run `hertz doctor` for diagnostics.
 
-## Current support boundary
+The extension searches in this order:
+1. `hertz.executable` setting.
+2. Workspace `target/release/hertz` (or `hertz.exe`).
+3. Workspace `target/debug/hertz`.
+4. Workspace `bin/hertz`.
+5. Executable named `hertz` on `PATH`.
 
-The compiler frontend parses Python 3.14 grammar. The v0.0.1 native execution subset is limited to annotated scalar functions, local variables, arithmetic, comparisons, boolean expressions, `if`, `while`, calls, and constrained print/conversion builtins. Other valid Python constructs are diagnosed as unsupported for native execution. Full Python semantic compatibility, LSP, formatter and debugger are not yet implemented.
+Configure an explicit executable path in VS Code Settings under **Hertz: Executable** when necessary.
 
-The compiler frontend currently uses Python 3.14 at compile time; generated executables do not link or depend on CPython.
+## Commands
+
+- **Hertz: Show Compiler Status**
+- **Hertz: Check Toolchain**
+- **Hertz: Parse Current File**
+- **Hertz: Check Current File**
+- **Hertz: Generate Native Object**
+- **Hertz: Build Current File**
+- **Hertz: Run Current File**
+
+The active `.hz` document is saved before source commands run.
+
+## Current compiler compatibility boundary
+
+The compiler v0.0.3 parser accepts Python 3.14 grammar through a Rust-native parser adapter. Parsing does not mean a construct is executable. The current native subset includes annotated scalar functions, `int` and `bool`, annotated local variables and assignments, same-module direct positional calls, integer addition/subtraction/multiplication, supported scalar comparisons, `if/else`, `while`, and a zero-argument `main() -> int` entrypoint.
+
+Important limitations:
+- `int` is signed 64-bit wrapping arithmetic, not Python arbitrary precision.
+- Boolean conditions are strict `bool`; Python truthiness is not implemented.
+- Division and modulo are not natively lowered in v0.0.3.
+- `float`, `str` and `bytes` have no native lowering.
+- Collections, classes, imports/modules, exceptions, async, generators and comprehensions are not executable.
+- There is no general-purpose runtime, standard library, package manager, formatter, linter, LSP or debugger in compiler v0.0.3.
+
+The extension only exposes currently implemented CLI features; language intelligence and other advanced capabilities are planned for later releases.
 
 ## Development
 
-Run `pnpm install --frozen-lockfile`, `pnpm run compile`, `pnpm run lint`, `pnpm test` and `pnpm run package`.
+```bash
+pnpm install --frozen-lockfile
+pnpm run compile
+pnpm run lint
+pnpm test
+pnpm run package
+```
 
-## Marketplace publishing
+## License
 
-The publisher identifier is `hertz-language`; it must match a verified Visual Studio Marketplace publisher account. Configure `VSCE_PAT` as an Actions secret. Never commit the token.
+MIT. See [LICENSE](LICENSE).

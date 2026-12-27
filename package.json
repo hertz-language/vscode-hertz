@@ -1,51 +1,152 @@
 {
   "name": "hertz-language",
   "displayName": "Hertz Language Support",
-  "description": "Python-syntax editor support and native compiler integration for the Hertz programming language.",
-  "version": "0.0.2",
+  "description": "Python-syntax language support, compiler diagnostics, navigation and native build integration for Hertz.",
+  "version": "0.3.0",
   "publisher": "hertz-language",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Programming Languages"],
-  "keywords": ["hertz", "language", "compiler", "native", "python-syntax"],
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "hertz",
+    "language",
+    "compiler",
+    "native",
+    "python-syntax",
+    "language-server"
+  ],
   "main": "./out/extension.js",
-  "activationEvents": ["onLanguage:hertz"],
+  "activationEvents": [
+    "onLanguage:hertz"
+  ],
   "contributes": {
-    "languages": [{
-      "id": "hertz",
-      "aliases": ["Hertz", "hertz"],
-      "extensions": [".hz"],
-      "configuration": "./language-configuration.json"
-    }],
-    "grammars": [{
-      "language": "hertz",
-      "scopeName": "source.hertz",
-      "path": "./syntaxes/hertz.tmLanguage.json"
-    }],
-    "snippets": [{
-      "language": "hertz",
-      "path": "./snippets/hertz.json"
-    }],
+    "languages": [
+      {
+        "id": "hertz",
+        "aliases": [
+          "Hertz",
+          "hertz"
+        ],
+        "extensions": [
+          ".hz"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "hertz",
+        "scopeName": "source.hertz",
+        "path": "./syntaxes/hertz.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "hertz",
+        "path": "./snippets/hertz.json"
+      }
+    ],
     "commands": [
-      {"command":"hertz.showStatus","title":"Hertz: Show Compiler Status"},
-      {"command":"hertz.doctor","title":"Hertz: Check Toolchain"},
-      {"command":"hertz.parseFile","title":"Hertz: Parse Current File"},
-      {"command":"hertz.checkFile","title":"Hertz: Check Current File"},
-      {"command":"hertz.buildFile","title":"Hertz: Build Current File"},
-      {"command":"hertz.objectFile","title":"Hertz: Generate Native Object"},
-      {"command":"hertz.runFile","title":"Hertz: Run Current File"}
+      {
+        "command": "hertz.showStatus",
+        "title": "Hertz: Show Compiler Status"
+      },
+      {
+        "command": "hertz.doctor",
+        "title": "Hertz: Check Toolchain"
+      },
+      {
+        "command": "hertz.parseFile",
+        "title": "Hertz: Parse Current File"
+      },
+      {
+        "command": "hertz.checkFile",
+        "title": "Hertz: Check Current File"
+      },
+      {
+        "command": "hertz.buildFile",
+        "title": "Hertz: Build Current File"
+      },
+      {
+        "command": "hertz.objectFile",
+        "title": "Hertz: Generate Native Object"
+      },
+      {
+        "command": "hertz.runFile",
+        "title": "Hertz: Run Current File"
+      },
+      {
+        "command": "hertz.runCompiledFile",
+        "title": "Hertz: Run Existing Compiled Executable"
+      },
+      {
+        "command": "hertz.showOutput",
+        "title": "Hertz: Show Output"
+      },
+      {
+        "command": "hertz.cancelProcesses",
+        "title": "Hertz: Cancel Running Compiler Process"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "hertz",
+        "required": [
+          "task",
+          "file"
+        ],
+        "properties": {
+          "task": {
+            "type": "string",
+            "enum": [
+              "build",
+              "run"
+            ]
+          },
+          "file": {
+            "type": "string"
+          }
+        }
+      }
     ],
     "menus": {
-      "editor/title": [{
-        "when": "resourceLangId == hertz",
-        "command": "hertz.runFile",
-        "group": "navigation@1"
-      }],
+      "editor/title": [
+        {
+          "when": "resourceLangId == hertz",
+          "command": "hertz.buildFile",
+          "group": "navigation@1"
+        },
+        {
+          "when": "resourceLangId == hertz",
+          "command": "hertz.runFile",
+          "group": "navigation@2"
+        }
+      ],
       "editor/context": [
-        {"when":"resourceLangId == hertz","command":"hertz.checkFile","group":"hertz@1"},
-        {"when":"resourceLangId == hertz","command":"hertz.runFile","group":"hertz@2"}
+        {
+          "when": "resourceLangId == hertz",
+          "command": "hertz.checkFile",
+          "group": "hertz@1"
+        },
+        {
+          "when": "resourceLangId == hertz",
+          "command": "hertz.buildFile",
+          "group": "hertz@2"
+        },
+        {
+          "when": "resourceLangId == hertz",
+          "command": "hertz.runFile",
+          "group": "hertz@3"
+        },
+        {
+          "when": "resourceLangId == hertz",
+          "command": "hertz.runCompiledFile",
+          "group": "hertz@4"
+        }
       ]
     },
     "configuration": {
@@ -54,31 +155,47 @@
         "hertz.executable": {
           "type": "string",
           "default": "",
-          "description": "Absolute path to the Hertz compiler. If empty, the extension searches workspace target/release, target/debug, bin and PATH."
+          "description": "Absolute path or executable name for the Hertz compiler. If empty, searches workspace target/release, target/debug, bin and PATH."
+        },
+        "hertz.checkOnChange": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run Hertz parse and semantic checks after edits (debounced)."
+        },
+        "hertz.languageServer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Hertz Language Server for diagnostics, completion and source navigation."
         }
       }
     }
   },
   "scripts": {
-    "compile": "tsc -p ./",
+    "compile": "tsc -p ./ && esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=out/extension.js && esbuild src/server.ts --bundle --platform=node --outfile=out/server.js",
     "watch": "tsc -watch -p ./",
     "lint": "eslint src",
-    "test": "pnpm run compile && pnpm run lint && node tests/package.test.cjs",
-    "package": "vsce package --no-dependencies"
+    "test": "pnpm run compile && pnpm run lint && node tests/package.test.cjs && node tests/language-server.test.cjs && node tests/compiler-integration.test.cjs",
+    "package": "vsce package"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
     "@types/vscode": "^1.85.0",
     "@typescript-eslint/eslint-plugin": "^8.26.0",
     "@typescript-eslint/parser": "^8.26.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.28.2",
     "eslint": "^9.22.0",
     "typescript": "^5.8.2",
-    "@vscode/vsce": "^3.2.1"
+    "vscode-languageclient": "^12.0.0",
+    "vscode-languageserver": "^11.0.2",
+    "vscode-languageserver-textdocument": "^1.0.16"
   },
+  "homepage": "https://github.com/hertz-language/vscode-hertz#readme",
   "repository": {
     "type": "git",
     "url": "https://github.com/hertz-language/vscode-hertz"
   },
-  "bugs": {"url":"https://github.com/hertz-language/vscode-hertz/issues"},
-  "homepage": "https://github.com/hertz-language/vscode-hertz#readme"
+  "bugs": {
+    "url": "https://github.com/hertz-language/vscode-hertz/issues"
+  }
 }

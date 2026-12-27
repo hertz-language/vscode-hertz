@@ -2,7 +2,7 @@
   "name": "hertz-language",
   "displayName": "Hertz Language Support",
   "description": "Python-syntax language support, compiler diagnostics, navigation and native build integration for Hertz.",
-  "version": "0.3.0",
+  "version": "0.0.3",
   "publisher": "hertz-language",
   "license": "MIT",
   "engines": {

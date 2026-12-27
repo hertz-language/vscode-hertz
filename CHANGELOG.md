@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.0] - 2026-12-27
+## [0.0.3] - 2026-12-27
 
 ### Added
 - Integrated Hertz Language Server with incremental document synchronization.

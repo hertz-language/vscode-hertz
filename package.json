@@ -1,7 +1,7 @@
 {
   "name": "hertz-language",
   "displayName": "Hertz Language Support",
-  "description": "Syntax highlighting and editor configuration for the experimental Hertz language.",
+  "description": "Syntax highlighting and CLI-backed run/check support for the experimental Hertz language.",
   "version": "0.0.1",
   "publisher": "hertz-language",
   "license": "UNLICENSED",
@@ -18,7 +18,10 @@
   ],
   "main": "./out/extension.js",
   "activationEvents": [
-    "onLanguage:hertz"
+    "onLanguage:hertz",
+    "onCommand:hertz.runFile",
+    "onCommand:hertz.checkFile",
+    "onCommand:hertz.showStatus"
   ],
   "contributes": {
     "languages": [
@@ -46,7 +49,31 @@
         "language": "hertz",
         "path": "./snippets/hertz.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "hertz.runFile",
+        "title": "Hertz: Run Current File"
+      },
+      {
+        "command": "hertz.checkFile",
+        "title": "Hertz: Check Current File"
+      },
+      {
+        "command": "hertz.showStatus",
+        "title": "Hertz: Show Status"
+      }
+    ],
+    "configuration": {
+      "title": "Hertz",
+      "properties": {
+        "hertz.executable": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Hertz CLI executable. Defaults to target/release/hertz in the workspace root."
+        }
+      }
+    }
   },
   "scripts": {
     "compile": "tsc -p ./",

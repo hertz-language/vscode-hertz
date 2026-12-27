@@ -1,12 +1,26 @@
 {
-  "scopeName":"source.hertz",
-  "patterns":[{"include":"#comments"},{"include":"#strings"},{"include":"#numbers"},{"include":"#keywords"},{"include":"#types"},{"include":"#functions"}],
-  "repository":{
-    "comments":{"patterns":[{"name":"comment.line.number-sign.hertz","match":"#.*$"}]},
-    "strings":{"patterns":[{"name":"string.quoted.double.hertz","begin":"\"","end":"\""},{"name":"string.quoted.single.hertz","begin":"'","end":"'"}]},
-    "numbers":{"patterns":[{"name":"constant.numeric.hertz","match":"\\b\\d+(?:\\.\\d+)?\\b"}]},
-    "keywords":{"patterns":[{"name":"keyword.control.hertz","match":"\\b(if|else|while|for|in|match|return|break|continue|loop)\\b"},{"name":"storage.type.hertz","match":"\\b(let|var|const|fn|struct|enum|trait|impl|type|module|import|pub|async|await)\\b"},{"name":"constant.language.hertz","match":"\\b(true|false|null)\\b"}]},
-    "types":{"patterns":[{"name":"support.type.hertz","match":"\\b(i8|i16|i32|i64|u8|u16|u32|u64|f32|f64|bool|str|string|char|void|never)\\b"}]},
-    "functions":{"patterns":[{"name":"entity.name.function.hertz","match":"\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"}]}
+  "scopeName": "source.hertz",
+  "patterns": [
+    {"include": "#comments"},
+    {"include": "#strings"},
+    {"include": "#numbers"},
+    {"include": "#keywords"},
+    {"include": "#constants"},
+    {"include": "#types"},
+    {"include": "#functions"},
+    {"include": "#decorators"}
+  ],
+  "repository": {
+    "comments": {"patterns": [{"name": "comment.line.number-sign.hertz", "match": "#.*$"}]},
+    "strings": {"patterns": [
+      {"name": "string.quoted.double.hertz", "begin": "\"", "end": "\""},
+      {"name": "string.quoted.single.hertz", "begin": "'", "end": "'"}
+    ]},
+    "numbers": {"patterns": [{"name": "constant.numeric.hertz", "match": "\\b(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*(?:\\.[0-9_]+)?(?:[eE][+-]?[0-9_]+)?)\\b"}]},
+    "keywords": {"patterns": [{"name": "keyword.control.hertz", "match": "\\b(if|elif|else|while|for|in|match|case|return|break|continue|pass|raise|try|except|finally|with|as|assert|yield|del|global|nonlocal|def|class|lambda|import|from|async|await|and|or|not|is)\\b"}]},
+    "constants": {"patterns": [{"name": "constant.language.hertz", "match": "\\b(True|False|None|NotImplemented|Ellipsis)\\b"}]},
+    "types": {"patterns": [{"name": "support.type.hertz", "match": "\\b(int|float|bool|str|bytes|bytearray|complex|object|list|dict|set|frozenset|tuple|type|None)\\b"}]},
+    "functions": {"patterns": [{"name": "entity.name.function.hertz", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"}]},
+    "decorators": {"patterns": [{"name": "meta.annotation.decorator.hertz", "match": "@[A-Za-z_][A-Za-z0-9_.]*"}]}
   }
 }
